@@ -1,0 +1,83 @@
+/*
+Dealer Name:  Koala T Design
+Programmer:  info@koalatdesign.com
+Comments:
+*/
+
+#SYMBOL_NAME "SIMPL# TCP Client"
+#CATEGORY "46" "TCPIP"
+#DEFAULT_VOLATILE
+#ENABLE_STACK_CHECKING
+//#ENABLE_TRACE
+
+#USER_SIMPLSHARP_LIBRARY "CrestronTCPClient"
+
+#HELP_BEGIN
+    Replaces native SIMPL+ TCP Client with a robust C# managed socket handler.
+    Features automatic background reconnection logic, thread-safe asynchronous reading/writing, 
+    and prevents memory/socket descriptor leaks.
+#HELP_END
+
+DIGITAL_INPUT _SKIP_, _SKIP_, Connect, _SKIP_;
+STRING_INPUT Tx$[255];
+
+DIGITAL_OUTPUT _SKIP_, _SKIP_, Connect_FB;
+ANALOG_OUTPUT Status;
+STRING_OUTPUT Rx$;
+
+STRING_PARAMETER Address[255];
+INTEGER_PARAMETER Port;
+
+#BEGIN_PARAMETER_PROPERTIES Address
+    PropValidUnits = UnitString;
+    PropDefaultValue = "";
+#END_PARAMETER_PROPERTIES
+
+#BEGIN_PARAMETER_PROPERTIES Port
+    PropValidUnits = UnitDecimal;
+    PropBounds = 1d, 65535d;
+    PropDefaultValue = 80d;
+#END_PARAMETER_PROPERTIES
+
+TcpClientHandler client;
+
+CALLBACK FUNCTION ConnectFbHandler(INTEGER isConnected)
+{
+    Connect_FB = isConnected;
+}
+
+CALLBACK FUNCTION StatusHandler(INTEGER statusCode)
+{
+    Status = statusCode;
+}
+
+CALLBACK FUNCTION RxHandler(String data)
+{
+    Rx$ = data;
+}
+
+PUSH Connect
+{
+    client.Connect();
+}
+
+RELEASE Connect
+{
+    client.Disconnect();
+}
+
+CHANGE Tx$
+{
+    client.Send(Tx$);
+}
+
+FUNCTION Main()
+{
+    WaitForInitializationComplete();
+    
+    RegisterDelegate(client, OnConnectFb, ConnectFbHandler);
+    RegisterDelegate(client, OnStatusChanged, StatusHandler);
+    RegisterDelegate(client, OnReceiveData, RxHandler);
+    
+    client.Initialize(Address, Port);
+}

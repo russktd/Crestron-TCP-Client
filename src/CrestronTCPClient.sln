@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37903.5
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrestronTCPClient", "CrestronTCPClient.csproj", "{682B693F-76FC-4C2F-84B8-DF644493B699}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{682B693F-76FC-4C2F-84B8-DF644493B699}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{682B693F-76FC-4C2F-84B8-DF644493B699}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{682B693F-76FC-4C2F-84B8-DF644493B699}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{682B693F-76FC-4C2F-84B8-DF644493B699}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2D4F6617-A8E6-4900-8468-CD18170C0443}
+	EndGlobalSection
+EndGlobal

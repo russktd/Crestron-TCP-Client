@@ -1,0 +1,20 @@
+# Visual Studio / .NET build output
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Crestron compiled & temporary files
+*.clz
+*.dll
+*.pdb
+*.ush
+*.usp.bak
+*.smw.bak
+*.lpz
+*.vtz
+*.ch5z
+SPlsWork/
+packages/
